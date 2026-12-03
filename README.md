@@ -11,7 +11,7 @@
   <a href="https://github.com/morris-frank/outlook-markdown/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/morris-frank/outlook-markdown/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=16211B&amp;color=1AB172" alt="CI">
   </a>
-  <a href="https://outlook-markdown.maurice-frank.com">
+  <a href="https://outlook-markdown.maurice-frank.workers.dev">
     <img src="https://img.shields.io/badge/install-manifest%20URL-8EDE3D?style=flat-square&amp;labelColor=16211B" alt="Installs from a manifest URL">
   </a>
   <img src="https://img.shields.io/badge/permission-ReadItem%20only-1AB172?style=flat-square&amp;labelColor=16211B" alt="Asks only for ReadItem">
@@ -59,7 +59,7 @@ Hi **team**, …
 In Outlook: *Get Add-ins* → *My add-ins* → *Custom Addins* → *Add from URL*, then paste
 
 ```text
-https://outlook-markdown.maurice-frank.com/manifest.xml
+https://outlook-markdown.maurice-frank.workers.dev/manifest.xml
 ```
 
 or download that file and use *Add from file*. A Microsoft 365 admin can turn custom add-ins off
@@ -69,7 +69,7 @@ for an organisation; then the dialog refuses the manifest.
 
 | Piece | Where |
 |---|---|
-| Manifest, task pane, icons | `dist/`, served as Cloudflare Workers static assets (`wrangler.jsonc`) |
+| Manifest, task pane, icons | `dist/`, served as Cloudflare Workers static assets (`cf deploy dist`) |
 | Conversion | In the Outlook client, `src/markdown.js` |
 | Hosts | New Outlook (Mac, Windows), Outlook on the web, classic Outlook. Pinning needs Mailbox 1.5 |
 
@@ -77,7 +77,7 @@ for an organisation; then the dialog refuses the manifest.
 
 | Variable | Default | Consumed by |
 |---|---|---|
-| `ADDIN_BASE_URL` | `https://outlook-markdown.maurice-frank.com` | `scripts/build.mjs`, stamped into `manifest.xml` |
+| `ADDIN_BASE_URL` | `https://outlook-markdown.maurice-frank.workers.dev` | `scripts/build.mjs`, stamped into `manifest.xml` |
 
 See `.env.example`. Publishing uses the `cf` CLI's own sign-in.
 

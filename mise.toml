@@ -29,4 +29,4 @@ run = ["prek run --all-files", "pnpm test", "pnpm build", "gitleaks dir . --reda
 
 [tasks.publish]
 description = "Build, then upload dist/ to Cloudflare as Workers static assets"
-run = ["pnpm build", "cf deploy"]
+run = ["pnpm build", "cf deploy dist"]

@@ -2,10 +2,9 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
-const base = (process.env.ADDIN_BASE_URL || "https://outlook-markdown.maurice-frank.com").replace(
-  /\/$/,
-  "",
-);
+const base = (
+  process.env.ADDIN_BASE_URL || "https://outlook-markdown.maurice-frank.workers.dev"
+).replace(/\/$/, "");
 const out = "dist";
 
 rmSync(out, { recursive: true, force: true });
