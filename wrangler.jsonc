@@ -1,0 +1,7 @@
+// dist/ served as Workers static assets on its own subdomain. `mise run publish` builds and uploads it.
+{
+  "name": "outlook-markdown",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "outlook-markdown.maurice-frank.com", "custom_domain": true }]
+}
